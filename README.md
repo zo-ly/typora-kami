@@ -9,29 +9,31 @@ closer to a printed page than to a code editor.
 
 ## What it does
 
-- **Warm parchment background** (`#f5f4ed`) — never pure white.
+- **Warm parchment background** (`#f6f1e7`) — never pure white.
 - **One chromatic accent**, ink blue (`#1B365D`), used sparingly: links, the
   section-heading bar, list markers, code keywords, table rules.
-- **Warm-toned grays only** — four text levels, each with a faint yellow-brown
+- **Warm-toned grays only** — five text levels, each with a faint yellow-brown
   undertone; no cool blue-grays.
 - **Depth from hairlines and whisper shadows**, never hard drop shadows.
 - Styled end to end: headings, lists, task lists, blockquotes, inline and
-  fenced code (with syntax colors), tables, footnotes, and the table of
-  contents — plus the sidebar, menus, quick-open, and preference panes.
+  fenced code (with syntax colors), tables, footnotes, collapsible blocks, and
+  the table of contents — plus the sidebar, menus, quick-open, and preference
+  panes.
 
 ## Typography
 
 | Role | Font | Where it comes from |
 | --- | --- | --- |
 | Latin text, digits & code | **Fira Code** | bundled in `kami/` (SIL OFL 1.1) |
-| Chinese | **Noto Sans SC** (Source Han Sans) | loaded from jsDelivr CDN |
+| Chinese | **Noto Sans SC** (Source Han Sans) | bundled in `kami/` (SIL OFL 1.1) |
 
-- Fira Code is bundled (Regular + Bold), so Latin text and code render the same
-  on every machine — including its programming **ligatures** (`=> -> != >=`)
-  inside code blocks.
-- Chinese is fetched from the CDN on first use and then cached. Offline, it
-  falls back to the system CJK font (PingFang SC on macOS, Microsoft YaHei on
-  Windows).
+- Both faces are **bundled** in `kami/`, so the document paints instantly with no
+  network wait, renders the same on every machine, and embeds consistently on
+  export. Fira Code ships Regular + Bold (including its programming **ligatures**
+  `=> -> != >=` inside code blocks); Noto Sans SC ships the simplified-Chinese
+  subset (Regular + Bold, ~2 MB total).
+- If a bundled file is ever missing, the theme falls back to the system CJK font
+  (PingFang SC on macOS, Microsoft YaHei on Windows).
 
 ## Installation
 
@@ -62,8 +64,9 @@ cp -R typora-kami/kami.css typora-kami/kami "$DEST/"
   bundled monospace face with code ligatures (SIL OFL 1.1; license kept at
   `kami/FiraCode-OFL.txt`).
 - **[Noto Sans SC](https://fonts.google.com/noto/specimen/Noto+Sans+SC) /
-  Source Han Sans** by Google & Adobe — Chinese type, served via
-  [Fontsource](https://fontsource.org) on jsDelivr (SIL OFL 1.1).
+  Source Han Sans** by Google & Adobe — Chinese type (simplified-Chinese subset),
+  bundled via [Fontsource](https://fontsource.org) (SIL OFL 1.1; license kept at
+  `kami/NotoSansSC-OFL.txt`).
 - **[Typora](https://typora.io)** — the editor this theme dresses up.
 
 Thanks to Tw93 for the kami aesthetic, and to the type designers above for
@@ -71,5 +74,5 @@ releasing their work under open licenses.
 
 ## License
 
-The theme stylesheet (`kami.css`) is free to use and modify. Bundled and
-referenced fonts retain their own licenses (SIL OFL 1.1), noted above.
+The theme stylesheet (`kami.css`) is free to use and modify. Bundled fonts
+retain their own licenses (SIL OFL 1.1), noted above.

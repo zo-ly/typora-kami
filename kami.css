@@ -2,19 +2,16 @@
  * Kami — a Typora theme
  *
  * A faithful port of the "kami" document-design aesthetic:
- *   warm parchment canvas · ink-blue single accent · serif-led hierarchy ·
+ *   warm parchment canvas · ink-blue single accent · quiet typographic hierarchy ·
  *   warm-toned grays only · depth via hairlines & whisper shadows, never hard drop shadows.
  *
  * Latin & code: Fira Code (OFL), bundled in ./kami/.
- * Chinese: Noto Sans SC (思源黑体) loaded from CDN (jsDelivr);
- * falls back to system CJK (PingFang SC / Microsoft YaHei) when offline.
+ * Chinese: Noto Sans SC (思源黑体, OFL) — simplified-Chinese subset, bundled in
+ *   ./kami/. Local files load instantly (no network) and embed on export.
+ *   Falls back to system CJK (PingFang SC / Microsoft YaHei) if the file is missing.
  */
 
-/* Chinese — Noto Sans SC via CDN. @import must precede all @font-face rules. */
-@import url('https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-sc@5/chinese-simplified-400.css');
-@import url('https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-sc@5/chinese-simplified-700.css');
-
-/* Fira Code (OFL) — Latin glyphs only; CJK resolves to Noto Sans SC above. */
+/* Fira Code (OFL) — Latin glyphs only; CJK resolves to Noto Sans SC below. */
 @font-face {
     font-family: "Fira Code";
     font-style: normal;
@@ -34,40 +31,69 @@
          url('https://cdn.jsdelivr.net/npm/firacode/distr/woff2/FiraCode-Bold.woff2') format('woff2');
 }
 
+/* Noto Sans SC (思源黑体, OFL) — bundled simplified-Chinese subset (./kami/). */
+@font-face {
+    font-family: "Noto Sans SC";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: local("Noto Sans SC"), local("NotoSansSC-Regular"),
+         url('./kami/NotoSansSC-Regular.woff2') format('woff2');
+}
+@font-face {
+    font-family: "Noto Sans SC";
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: local("Noto Sans SC"), local("NotoSansSC-Bold"),
+         url('./kami/NotoSansSC-Bold.woff2') format('woff2');
+}
+
 /* ============================================================
    Design tokens
    ============================================================ */
 
 :root {
     /* Surface */
-    --parchment:   #f5f4ed;   /* page background — warm cream, never pure white */
-    --ivory:       #faf9f5;   /* cards / code / lifted containers, brighter than parchment */
+    --parchment:   #f6f1e7;   /* page background — warm cream, never pure white */
+    --ivory:       #faf6ec;   /* cards / lifted containers, brighter than parchment */
+    --surface:     #efe7d6;   /* code blocks / sunken warm-sand panels */
     --warm-sand:   #e8e6dc;   /* interactive surface */
+    --quote-bg:    #f0eadd;   /* blockquote wash — warm, between parchment & surface */
 
     /* Brand — the only chromatic color */
     --brand:       #1B365D;   /* ink blue */
-    --brand-light: #2D5A8A;
+    --brand-light: #3a5a82;   /* kami accent-soft — inline code, code rule, link hover */
     --brand-tint:  #EEF2F7;   /* 0.08 solid over parchment */
     --tag-bg:      #E4ECF5;   /* 0.18 solid */
 
-    /* Text — four warm-gray levels, all R >= G > B */
-    --near-black:  #141413;   /* primary */
-    --dark-warm:   #3d3d3a;   /* secondary, table headers, links */
-    --olive:       #504e49;   /* subtext, captions, quotes */
-    --stone:       #6b6a64;   /* tertiary, dates, metadata */
+    /* Text — five warm-gray levels, all R >= G > B */
+    --near-black:  #2c2a26;   /* primary — warm near-black, softened for parchment */
+    --dark-warm:   #4a463f;   /* secondary — blockquote, buttons, code meta */
+    --olive:       #504e49;   /* italic emphasis, sub/sup */
+    --stone:       #6b6a64;   /* tertiary, dates, metadata (UI chrome) */
+    --muted:       #8a8276;   /* kami muted — lightest gray: captions, h6, del, language label */
 
     /* Border */
-    --border:      #e8e6dc;   /* dividers, table headers, card borders */
-    --border-soft: #e5e3d8;   /* row separators, subtle dividers */
+    --border:      #d8cfbc;   /* dividers, borders, card edges */
+    --border-soft: #ddd4c2;   /* row separators, subtle dividers */
 
     /* Warm semantic accent (the one sanctioned exception) */
     --breaking-bg: #f0e0d8;
     --breaking-fg: #8b4513;
 
-    /* Fonts — Latin/digits in Fira Code (bundled), Chinese in Noto Sans SC (CDN).
+    /* Highlight — warm gold (classic highlighter) */
+    --mark:        #f2e2a8;
+
+    /* Code syntax — warm palette, hue-separated for readability */
+    --code-string: #5f7a4f;   /* warm green */
+    --code-func:   #8b4513;   /* warm brown / terracotta */
+
+    /* Fonts — Latin/digits in Fira Code, Chinese in Noto Sans SC (both bundled).
        Fira Code has no CJK glyphs, so Chinese resolves to Noto Sans SC. */
     --font: "Fira Code", "Noto Sans SC", "Source Han Sans SC",
             "PingFang SC", "Microsoft YaHei", monospace;
+    /* --serif-head / --serif-body / --sans are legacy aliases of --font. */
     --serif-head: var(--font);
     --serif-body: var(--font);
     --sans:  var(--font);
@@ -128,7 +154,7 @@ html, body {
 }
 
 /* ============================================================
-   Headings — serif carries hierarchy
+   Headings — size & weight carry hierarchy
    ============================================================ */
 
 h1, h2, h3, h4, h5, h6 {
@@ -140,7 +166,7 @@ h1, h2, h3, h4, h5, h6 {
     cursor: text;
 }
 
-/* Document title: serif display + closing hairline rule (kami header signature) */
+/* Document title: closing hairline rule (kami header signature) */
 h1 {
     font-size: 2em;
     line-height: 1.15;
@@ -178,7 +204,7 @@ h5 {
 h6 {
     font-size: 0.92em;
     margin: 1.2em 0 0.4em;
-    color: var(--stone);
+    color: var(--muted);
 }
 
 /* ============================================================
@@ -210,14 +236,14 @@ em, i {
 }
 
 mark {
-    background: var(--tag-bg);
-    color: var(--brand);
+    background: var(--mark);
+    color: var(--near-black);
     padding: 0 2px;
     border-radius: 2px;
 }
 
 del {
-    color: var(--stone);
+    color: var(--muted);
 }
 
 sub, sup {
@@ -244,68 +270,49 @@ li > ul, li > ol {
 ul li::marker { color: var(--brand); }
 ol li::marker { color: var(--brand); font-weight: 600; }
 
-/* Task lists */
-.task-list-item {
+/* Task lists — native checkbox, only repositioned (the GitHub theme's approach).
+   Typora carries both .task-list-item and .md-task-list-item on the <li>. */
+.task-list-item,
+.md-task-list-item {
     list-style-type: none;
 }
 .md-task-list-item > input {
-    margin-left: -1.5em;
-    -webkit-appearance: none;
-    appearance: none;
-    width: 1em;
-    height: 1em;
-    border: 1px solid var(--stone);
-    border-radius: 3px;
-    background: var(--ivory);
-    vertical-align: middle;
-    position: relative;
-    top: -1px;
-    cursor: pointer;
+    margin-left: -1.3em;
 }
-.md-task-list-item > input:checked,
-.md-task-list-item > input[checked] {
-    background: var(--brand);
-    border-color: var(--brand);
-}
-.md-task-list-item > input:checked::after,
-.md-task-list-item > input[checked]::after {
-    content: "";
-    position: absolute;
-    left: 0.28em;
-    top: 0.08em;
-    width: 0.26em;
-    height: 0.5em;
-    border: solid var(--ivory);
-    border-width: 0 2px 2px 0;
-    transform: rotate(45deg);
+/* Completed task label dimmed (kami touch) */
+.task-list-done {
+    color: var(--stone);
 }
 
 /* ============================================================
-   Blockquote — 2pt brand left border, olive text (no italic)
+   Blockquote — 3px brand left border, warm wash, ink-soft text (no italic)
    ============================================================ */
 
 blockquote {
     margin: 1.1em 0;
-    padding: 0.3em 0 0.3em 1em;
-    border-left: 2px solid var(--brand);
-    color: var(--olive);
+    padding: 0.5em 1em;
+    border-left: 3px solid var(--brand);
+    border-radius: 0 4px 4px 0;
+    background: var(--quote-bg);
+    color: var(--dark-warm);
     font-style: normal;
 }
 blockquote blockquote {
     margin-left: 0.5em;
+    background: transparent;
 }
 blockquote :first-child { margin-top: 0; }
 blockquote :last-child  { margin-bottom: 0; }
 
 /* ============================================================
-   Code — ivory surface, hairline border, warm syntax palette
+   Code — warm sand surface, brand left rule, warm syntax palette
    ============================================================ */
 
 code, tt {
     font-family: var(--mono);
     font-size: 0.88em;
-    background: var(--ivory);
-    color: var(--near-black);
+    background: var(--surface);
+    color: var(--brand-light);
     border: 1px solid var(--border);
     border-radius: 4px;
     padding: 0.1em 0.4em;
@@ -316,9 +323,10 @@ pre {
     font-family: var(--mono);
     font-size: 0.86em;
     line-height: 1.55;
-    background: var(--ivory);
+    background: var(--surface);
     color: var(--near-black);
     border: 1px solid var(--border);
+    border-left: 3px solid var(--brand-light);
     border-radius: 8px;
     padding: 14px 18px;
     margin: 1.1em 0;
@@ -328,7 +336,8 @@ pre {
 }
 .md-fences {
     border: 1px solid var(--border);
-    background: var(--ivory);
+    border-left: 3px solid var(--brand-light);
+    background: var(--surface);
 }
 .md-fences code,
 pre code {
@@ -336,6 +345,7 @@ pre code {
     border: none;
     padding: 0;
     font-size: 1em;
+    color: var(--near-black);
 }
 
 .code-tooltip {
@@ -351,13 +361,13 @@ pre code {
 .cm-s-inner .cm-keyword,
 .cm-s-inner .cm-builtin,
 .cm-s-inner .cm-atom,
-.cm-s-inner .cm-tag      { color: var(--brand); }
+.cm-s-inner .cm-tag      { color: var(--brand); font-weight: 600; }
 .cm-s-inner .cm-string,
 .cm-s-inner .cm-string-2,
-.cm-s-inner .cm-attribute { color: var(--olive); }
-.cm-s-inner .cm-comment   { color: var(--stone); }
-.cm-s-inner .cm-number    { color: var(--dark-warm); }
-.cm-s-inner .cm-def,
+.cm-s-inner .cm-attribute { color: var(--code-string); }
+.cm-s-inner .cm-comment   { color: var(--stone); font-style: italic; }
+.cm-s-inner .cm-number    { color: var(--brand-light); }
+.cm-s-inner .cm-def       { color: var(--code-func); }
 .cm-s-inner .cm-variable,
 .cm-s-inner .cm-variable-2,
 .cm-s-inner .cm-variable-3,
@@ -367,10 +377,17 @@ pre code {
 .cm-s-inner .cm-link      { color: var(--brand); }
 .cm-s-inner .cm-header    { color: var(--brand); }
 
-.md-lang, .md-fences .cm-comment { color: var(--stone); }
+/* Language token, restyled as a small uppercase label */
+.md-lang {
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 0.72em;
+}
+.md-fences .cm-comment { color: var(--stone); font-style: italic; }
 
 /* ============================================================
-   Tables — kami-table: hairline rules, brand header, warm stripe
+   Tables — kami-table: hairline row rules, brand header, no zebra fill
    ============================================================ */
 
 table {
@@ -385,25 +402,24 @@ thead {
     background: transparent;
 }
 
-th {
+/* Scoped under #write table to outrank Typora's core `table th/td` borders. */
+#write table th {
     text-align: left;
     font-weight: 600;
-    color: var(--dark-warm);
+    color: var(--brand);
     padding: 7px 12px;
     border: none;
-    border-bottom: 1.5px solid var(--border);
+    border-bottom: 1.5px solid var(--brand);
 }
 
-td {
+#write table td {
     vertical-align: top;
     padding: 6px 12px;
     border: none;
     border-bottom: 1px solid var(--border-soft);
 }
 
-tr:nth-child(even) {
-    background: var(--ivory);
-}
+/* Rows separated by hairline rules (td border-bottom) — no background fill. */
 
 /* ============================================================
    Horizontal rule — warm hairline
@@ -429,9 +445,32 @@ figure {
     margin: 1.2em 0;
 }
 figcaption, .md-image > .md-meta {
-    color: var(--stone);
+    color: var(--muted);
     font-family: var(--sans);
     font-size: 0.85em;
+}
+
+/* ============================================================
+   Collapsible — <details> / <summary>
+   ============================================================ */
+
+details {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.5em 0.9em;
+    margin: 1.1em 0;
+    background: var(--ivory);
+}
+summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--brand);
+}
+details[open] > summary {
+    margin-bottom: 0.5em;
+}
+details > :last-child {
+    margin-bottom: 0;
 }
 
 /* ============================================================
